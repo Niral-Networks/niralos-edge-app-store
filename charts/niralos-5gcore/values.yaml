@@ -49,7 +49,7 @@ coreNetwork:
   # imsvops: 1 (IMS Voice over PS session supported - VoNR enabled)
   # imsvops: 0 (IMS Voice over PS session not supported)
   imsvops: 0
-  # Supported network slices (S-NSSAI) and their mapped DNNs
+  # Supported network slices (S-NSSAI) and their mapped DNNs (used by SMF & N3IWF)
   slices:
   - sst: 1
     sd: '000001'
@@ -66,12 +66,23 @@ coreNetwork:
   #   dnns:
   #   - internet
   #   - mcx
-  # - sst: 3
-  #   sd: '000004'
-  #   dnns:
-  #   - mcx 
-  #   - new
-  # NSSF slice configuration
+  - sst: 3
+    sd: '000004'
+    dnns:
+    - mcx 
+    - new
+  # AMF slice configuration (used by AMF plmn_support.s_nssai; independent from NSSF)
+  amfSlices:
+  - sst: 1
+    sd: '000001'
+  - sst: 1
+    sd: '000002'
+
+  # - sst: 2
+  #   sd: '000003'
+  - sst: 4
+    sd: '000005'
+  # NSSF slice configuration (used by NSSF nsi; independent from AMF)
   nssfSlices:
   - sst: 1
     sd: '000001'
@@ -80,8 +91,8 @@ coreNetwork:
 
   # - sst: 2
   #   sd: '000003'
-  # - sst: 3
-  #   sd: '000004'
+  - sst: 4
+    sd: '000004'
   # Data Network Names (DNN) / APNs with IP pools and TUN devices
   dnns:
   - name: internet
@@ -95,11 +106,11 @@ coreNetwork:
     dev: niralos-gw2
     nat: false
 
-  # - name: mcx
-  #   cidr: 10.103.0.0/16
-  #   gateway: 10.103.0.1
-  #   dev: niralos-gw3
-  #   nat: true
+  - name: mcx
+    cidr: 10.103.0.0/16
+    gateway: 10.103.0.1
+    dev: niralos-gw3
+    nat: true
 
 # ==============================================================================
 # NETWORKING / MULTUS

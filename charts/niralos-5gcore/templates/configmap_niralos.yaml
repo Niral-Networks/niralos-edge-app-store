@@ -290,18 +290,20 @@ data:
         {{- end }}
 
       plmn_support:
+        {{- $amfSlices := .Values.coreNetwork.amfSlices | default .Values.coreNetwork.slices }}
         {{- if .Values.coreNetwork.plmnList }}
         {{- range .Values.coreNetwork.plmnList }}
         {{- if and . .mcc }}
+        {{- $plmnSlices := .slices | default $amfSlices }}
         - plmn_id:
             mcc: {{ .mcc | quote }}
             mnc: {{ .mnc | quote }}
           s_nssai:
-            {{- range $.Values.coreNetwork.slices }}
+            {{- range $plmnSlices }}
             {{- if and . .sst }}
             - sst: {{ .sst }}
               sd: {{ .sd | quote }}
-              dynamic: 0
+              dynamic: {{ .dynamic | default 0 }}
             {{- end }}
             {{- end }}
         {{- end }}
@@ -311,11 +313,11 @@ data:
             mcc: {{ .Values.coreNetwork.plmn.mcc | quote }}
             mnc: {{ .Values.coreNetwork.plmn.mnc | quote }}
           s_nssai:
-            {{- range .Values.coreNetwork.slices }}
+            {{- range $amfSlices }}
             {{- if and . .sst }}
             - sst: {{ .sst }}
               sd: {{ .sd | quote }}
-              dynamic: 0
+              dynamic: {{ .dynamic | default 0 }}
             {{- end }}
             {{- end }}
         {{- end }}
@@ -846,13 +848,14 @@ data:
             - uri: http://niralos-scp-1:7777
 
           nsi:
-            {{- range .Values.coreNetwork.slices }}
+            {{- $nssfSlices := .Values.coreNetwork.nssfSlices | default .Values.coreNetwork.slices }}
+            {{- range $nssfSlices }}
             {{- if and . .sst }}
-            - uri: http://niralos-nrf-1:7777
+            - uri: {{ .uri | default "http://niralos-nrf-1:7777" }}
               s_nssai:
                 sst: {{ .sst }}
                 sd: {{ .sd | quote }}
-                dynamic: 0
+                dynamic: {{ .dynamic | default 0 }}
             {{- end }}
             {{- end }}
 

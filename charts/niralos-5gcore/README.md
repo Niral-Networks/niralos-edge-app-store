@@ -4,7 +4,7 @@ Converted from the supplied `niralos-kubernetes-deploy(2).zip`.
 
 ## Values mapping
 
-- `coreNetwork`: MCC, MNC, TAC, plmnList, slices (with mapped DNNs), and dnns (with IP pools/TUN interfaces)
+- `coreNetwork`: MCC, MNC, TAC, plmnList, slices (SMF/N3IWF with mapped DNNs), amfSlices (AMF `plmn_support`), nssfSlices (NSSF `nsi`), and dnns (with IP pools/TUN interfaces)
 - `networking`: Multus/macvlan master/mode and UPF/N3IWF secondary IPs
 - `workloadEnv.upf`: UPF advertised IP and other workload environment values
 - `images`: source container images/tags
@@ -48,6 +48,16 @@ coreNetwork:
       sd: '000003'
       dnns:
         - internet
+  amfSlices:
+    - sst: 1
+      sd: '000001'
+    - sst: 1
+      sd: '000002'
+  nssfSlices:
+    - sst: 1
+      sd: '000001'
+    - sst: 1
+      sd: '000002'
   dnns:
     - name: internet
       cidr: 10.101.0.0/16
