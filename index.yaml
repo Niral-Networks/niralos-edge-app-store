@@ -54,6 +54,34 @@ entries:
     version: 0.1.0
   niralos-5gcore:
   - apiVersion: v2
+    appVersion: 3.0.12
+    created: "2026-12-11T05:57:32.630719924Z"
+    description: NiralOS 5G Core is a cloud-native, carrier-grade private 5G core
+      network platform. It delivers 3GPP Release 16 compliance with modular microservices
+      including AMF, SMF, UPF, NRF, UDM, AUSF, PCF, NSSF, and integrated IMS with
+      edge deployment capabilities.
+    digest: c919a66195bbca6af6ac00118a3f02742bdb802b415300a04d08677576c83e48
+    home: https://niralnetworks.com
+    icon: https://raw.githubusercontent.com/Niral-Networks/niralos-edge-app-store/main/assets/niralos-5gcore-icon.png
+    keywords:
+    - 5g
+    - 5gcore
+    - telecom
+    - private5g
+    - niralos
+    - upf
+    - edge
+    maintainers:
+    - email: contact@niralnetworks.com
+      name: Niral Networks
+    name: niralos-5gcore
+    sources:
+    - https://github.com/Niral-Networks/niralos-edge-app-store
+    type: application
+    urls:
+    - niralos-5gcore-3.0.12.tgz
+    version: 3.0.12
+  - apiVersion: v2
     appVersion: 3.0.9.1
     created: "2026-12-04T11:09:13.732602305Z"
     description: NiralOS 5G Core is a cloud-native, carrier-grade private 5G core
@@ -137,4 +165,4 @@ entries:
     urls:
     - niralos-5gcore-3.0.9.tgz
     version: 3.0.9
-generated: "2026-12-04T11:09:13.732620983Z"
+generated: "2026-12-11T05:57:32.6307463Z"
