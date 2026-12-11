@@ -1,3 +1,13 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: niralos-local-path
+provisioner: rancher.io/local-path
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer
+
+---
+
 apiVersion: apps/v1
 kind: StatefulSet
 
@@ -1499,8 +1509,6 @@ spec:
           - |
             /mnt/n3iwf/n3iwf_init.sh
             ulimit -c unlimited
-            echo "Waiting ${STARTUP_DELAY:-30}s for core network functions to initialize..."
-            sleep ${STARTUP_DELAY:-30}
             exec /n3iwf/n3iwf -c /n3iwf/n3iwfcfg.yaml
 
         envFrom:
@@ -1508,9 +1516,6 @@ spec:
             name: core-env
 
         env:
-        - name: STARTUP_DELAY
-          value: {{ .Values.workloadEnv.n3iwf.STARTUP_DELAY | default 30 | quote }}
-
         - name: N3IWF_IP
           value: {{ .Values.workloadEnv.n3iwf.N3IWF_IP | quote }}
 
@@ -2819,24 +2824,6 @@ spec:
             claimName: keycloak-data
 ---
 apiVersion: v1
-kind: Service
-metadata:
-  name: keycloak
-  namespace: {{ .Release.Namespace }}
-spec:
-  type: NodePort
-  selector:
-    app: keycloak
-  ports:
-    - name: http
-      port: 8080
-      targetPort: 8080
-      nodePort: 30085
-    - name: http-alt
-      port: 8085
-      targetPort: 8080
----
-apiVersion: v1
 kind: ConfigMap
 metadata:
   name: niralos-sdn-backup-script
@@ -3191,7 +3178,7 @@ data:
     server.port=8082
 
     # Allow multiple origins
-    cors.allowed-origins=http://192.168.0.17:30000,http://localhost:30000,http://127.0.0.1:30000,http://192.168.0.17:8082
+    cors.allowed-origins=http://192.168.0.48:30000,http://localhost:30000,http://127.0.0.1:30000,http://192.168.0.48:8082
 
     # Mysql Configuration
     # Spring JPA
@@ -3231,11 +3218,11 @@ data:
     spring.datasource.initialization-mode=always
 
     # Wireshark Agent
-    WireShark.Agent.IP=192.168.0.17
+    WireShark.Agent.IP=192.168.0.48
     WireShark.Agent.PORT=8056
 
     # Wireshark Controller
-    WireShark.Controller.IP=192.168.0.17
+    WireShark.Controller.IP=192.168.0.48
     WireShark.Controller.Port=8082
 
     # File size configuration
@@ -3244,7 +3231,7 @@ data:
     spring.servlet.multipart.max-request-size=25GB
 
     # Docker engine API communication
-    docker.engine.ip=192.168.0.17
+    docker.engine.ip=192.168.0.48
     docker.engine.port=2375
     docker.engine.api.version=v1.46
 
@@ -3258,7 +3245,7 @@ data:
     upf.port=9090
 
     # vonR IP and Port Configuration
-    fivegcore.vonr.ipconfiguration=192.168.0.17
+    fivegcore.vonr.ipconfiguration=192.168.0.48
     fivegcore.vonr.portconfiguration=30084
 
     # Spring Boot Thymeleaf
@@ -3287,22 +3274,42 @@ data:
     fivegcoreProtocol=http://
 
     # Keycloak URLs
-    spring.security.oauth2.resourceserver.jwt.issuer-uri=http://keycloak:8080/realms/master
+    spring.security.oauth2.resourceserver.jwt.issuer-uri=http://192.168.0.48:8085/realms/master
 
     # Keycloak realm and client
     keycloak.realm=master
     keycloak.resource=niralos-edge-client
 
     # Keycloak server
-    keycloak.server-url=http://keycloak:8080
+    keycloak.server-url=http://192.168.0.48:8085
     keycloak.admin-username={{ .Values.secrets.keycloak.bootstrapAdminUsername }}
     keycloak.admin-password={{ .Values.secrets.keycloak.bootstrapAdminPassword }}
 
     # Minio
-    minio.endpoint=http://minio:9000
+    minio.endpoint=http://192.168.0.48:9000
     minio.access-key={{ .Values.secrets.minio.rootUser }}
     minio.secret-key={{ .Values.secrets.minio.rootPassword }}
     minio.bucket-name=sdn-profile-images
+    
+    # ==== SMTP (sending) ====
+    spring.mail.host=mail.niralnetworks.in
+    spring.mail.port=465
+    spring.mail.username=saurabhsharma@niralnetworks.in
+    spring.mail.password=Asscmckkpsknd@#70
+
+    spring.mail.properties.mail.smtp.auth=true
+    spring.mail.properties.mail.smtp.ssl.enable=true
+    spring.mail.properties.mail.smtp.socketFactory.port=465
+    spring.mail.properties.mail.smtp.socketFactory.class=javax.net.ssl.SSLSocketFactory
+    spring.mail.properties.mail.smtp.socketFactory.fallback=false
+
+    # helpful for debugging while testing
+    spring.mail.properties.mail.debug=true
+    # Global Controller WebSocket URL
+    global.controller.url=wss://embargo-tattle-impish.ngrok-free.dev/site
+    #site info
+    site.auth.username=anurag@niralnetworks.com
+    site.auth.password=superadmin
 
 ---
 apiVersion: v1
@@ -3313,7 +3320,7 @@ metadata:
 data:
   env.js: |
     window.env = {
-      "REACT_APP_BACKEND_IP":"http://192.168.0.17:30082",
+      "REACT_APP_BACKEND_IP":"http://192.168.0.48:30082",
       "REACT_APP_CONTAINER_IP":"http://localhost:8080",
       "REACT_APP_EDGE_IP":"192.168.0.123",
       "REACT_APP_EXTERNAL_IP":"http://localhost",
@@ -3419,7 +3426,7 @@ spec:
         - name: dockerhub-secret
       initContainers:
         - name: wait-for-dependencies
-          image: {{ .Values.images.busybox | default "busybox:1.36" | quote }}
+          image: busybox:1.36
           imagePullPolicy: IfNotPresent
           command:
             - sh
@@ -3465,7 +3472,7 @@ spec:
               echo "MinIO is ready."
 
               echo "Waiting for Keycloak..."
-              until nc -z keycloak 8080; do
+              until nc -z 192.168.2.1 8085; do
                 echo "Keycloak is not ready..."
                 sleep 2
               done

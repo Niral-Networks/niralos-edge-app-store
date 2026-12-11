@@ -1,9 +1,5 @@
-.DS_Store
-.git/
-.gitignore
-*.tgz
-*.bak
 rendered.yaml
 SOURCE_MANIFESTS.txt
 scripts/
 README.md
+.git/

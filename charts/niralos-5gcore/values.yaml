@@ -1,4 +1,4 @@
-# ==============================================================================
+﻿# ==============================================================================
 # GLOBAL SETTINGS
 # Image pull secrets and global Kubernetes settings
 # ==============================================================================
@@ -165,8 +165,7 @@ images:
   postgres: postgres:15
   timescaledb: timescale/timescaledb:latest-pg14
   keycloak: niralnetworks/niralos-keycloak-sdn:3.0.9
-  sdn: niralnetworks/niralos-local-sdn:NIGHTLY_2026-09-16_04-00-04
-  busybox: busybox:1.36
+  sdn: niralnetworks/niralos-local-sdn:3.0.9.0-beta
 
 # ==============================================================================
 # REPLICA COUNTS
@@ -237,7 +236,6 @@ workloadEnv:
     CORE_PATTERN: /tmp/core.%e.%p
   # N3IWF workload settings
   n3iwf:
-    STARTUP_DELAY: 120
     N3IWF_IP: 192.168.0.204
     AMF_IP: 192.168.0.48
     COMPONENT_NAME: n3iwf-1
@@ -345,14 +343,6 @@ coreEnv:
 # PVC definitions and host filesystem mappings
 # ==============================================================================
 storage:
-  createStorageClass: true
-  # Embedded Rancher Local Path Provisioner
-  localPathProvisioner:
-    # Deployed directly in the same namespace as niralos-5gcore
-    enabled: true
-    image: rancher/local-path-provisioner:v0.0.37
-    hostPath: /opt/local-path-provisioner
-    helperImage: busybox:1.36
   # PersistentVolumeClaim definitions
   pvcs:
     minio-data:
@@ -784,7 +774,7 @@ secrets:
   # Docker registry credentials
   dockerRegistry:
     username: niralnetworks
-    password: "replace-with-dockerhub-token"
+    password: replace-with-dockerhub-token
   # TimescaleDB credentials
   timescaledb:
     username: timescale_user
