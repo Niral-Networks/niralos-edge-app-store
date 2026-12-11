@@ -4,7 +4,7 @@
 # ==============================================================================
 global:
   imagePullSecrets:
-  - name: dockerhub-secret
+  - name: registry-1
 
 # ==============================================================================
 # 5G CORE NETWORK
@@ -773,6 +773,7 @@ services:
 secrets:
   # Docker registry credentials
   dockerRegistry:
+    create: false
     username: niralnetworks
     password: replace-with-dockerhub-token
   # TimescaleDB credentials

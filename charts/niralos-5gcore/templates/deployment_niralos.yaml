@@ -39,8 +39,10 @@ spec:
 
     spec:
 
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-        - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
 
 
       containers:
@@ -167,8 +169,10 @@ spec:
 
     spec:
 
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
 
       containers:
       - name: scp
@@ -251,8 +255,10 @@ spec:
 
       dnsPolicy: ClusterFirst
 
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
 
       containers:
       - name: amf
@@ -350,8 +356,10 @@ spec:
 
     spec:
 
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
 
       containers:
 
@@ -450,8 +458,10 @@ spec:
 
     spec:
 
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
 
       containers:
       - name: udr
@@ -541,8 +551,10 @@ spec:
 
     spec:
 
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
 
       containers:
       - name: udm
@@ -628,8 +640,10 @@ spec:
 
     spec:
 
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
 
       containers:
       - name: pcf
@@ -716,8 +730,10 @@ spec:
 
     spec:
 
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
 
       containers:
       - name: bsf
@@ -810,8 +826,10 @@ spec:
 
     spec:
 
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
 
       containers:
 
@@ -1000,8 +1018,10 @@ spec:
         app: smf
     spec:
 
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
 
       containers:
       - name: smf
@@ -1104,8 +1124,10 @@ spec:
 {{- end }}
     spec:
 
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
 
       containers:
       - name: upf
@@ -1208,8 +1230,10 @@ spec:
 
     spec:
       dnsPolicy: ClusterFirst
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
 
       containers:
       - name: chf
@@ -1306,8 +1330,10 @@ spec:
         app: nwdaf
 
     spec:
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-        - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
       containers:
         - name: nwdaf
           image: {{ .Values.images.nwdaf | quote }}
@@ -1392,8 +1418,10 @@ spec:
         app: nef
 
     spec:
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-        - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
 
       containers:
         - name: nef
@@ -1489,8 +1517,10 @@ spec:
     spec:
       dnsPolicy: ClusterFirst
 
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
 
       containers:
       - name: n3iwf
@@ -1593,8 +1623,10 @@ spec:
         app: rtpengine
     spec:
       dnsPolicy: ClusterFirst
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-        - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
       containers:
         - name: rtpengine
           image: {{ .Values.images.rtpengine | quote }}
@@ -1684,8 +1716,10 @@ spec:
         app: niralos-dns
 
     spec:
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-        - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
 
       containers:
         - name: dns
@@ -1800,8 +1834,10 @@ spec:
       labels:
         app: scscf
     spec:
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
       containers:
       - name: scscf
         image: {{ .Values.images.scscf | quote }}
@@ -1879,8 +1915,10 @@ spec:
       labels:
         app: icscf
     spec:
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
       containers:
       - name: icscf
         image: {{ .Values.images.icscf | quote }}
@@ -1956,8 +1994,10 @@ spec:
       labels:
         app: pcscf
     spec:
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
       containers:
       - name: pcscf
         image: {{ .Values.images.pcscf | quote }}
@@ -2068,8 +2108,10 @@ spec:
       labels:
         app: pyhss
     spec:
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
       containers:
       - name: pyhss
         image: {{ .Values.images.pyhss | quote }}
@@ -2140,8 +2182,10 @@ spec:
       labels:
         app: smsc
     spec:
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-      - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
       containers:
       - name: smsc
         image: {{ .Values.images.smsc | quote }}
@@ -2221,8 +2265,10 @@ spec:
         app: minio
     spec:
       serviceAccountName: niralos-k8s-reader
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-        - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
       containers:
         - name: minio
           image: {{ .Values.images.minio | quote }}
@@ -2438,8 +2484,10 @@ spec:
       labels:
         app: mysql
     spec:
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-        - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
       initContainers:
         - name: mysql-init-check
           image: {{ .Values.images.mysql | quote }}
@@ -2703,8 +2751,10 @@ spec:
         app: keycloak
     spec:
       serviceAccountName: niralos-k8s-reader
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-        - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
       
       # ADD THIS
       initContainers:
@@ -3422,8 +3472,10 @@ spec:
         app: niralos-sdn
     spec:
       serviceAccountName: niralos-k8s-reader
+      {{- with .Values.global.imagePullSecrets }}
       imagePullSecrets:
-        - name: dockerhub-secret
+      {{- toYaml . | nindent 6 }}
+      {{- end }}
       initContainers:
         - name: wait-for-dependencies
           image: busybox:1.36
