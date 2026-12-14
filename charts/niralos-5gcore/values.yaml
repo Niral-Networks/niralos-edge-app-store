@@ -1018,3 +1018,16 @@ secrets:
         -----END PRIVATE KEY-----
 
         '
+
+# ==============================================================================
+# SDN / KEYCLOAK / MINIO CONFIGURATION
+# Cluster-internal services resolve by Kubernetes Service DNS;
+# set sdn.hostIp per VM for browser-facing UI & external host integrations.
+# ==============================================================================
+sdn:
+  hostIp: "192.168.0.48"
+  minioEndpoint: "http://minio:9000"
+  keycloakServerUrl: "http://keycloak:8080"
+  keycloakIssuerUri: "http://keycloak:8080/realms/master"
+  vonrHost: "pyhss"
+  vonrPort: 8080

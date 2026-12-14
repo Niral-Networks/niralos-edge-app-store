@@ -3218,7 +3218,7 @@ data:
     server.port=8082
 
     # Allow multiple origins
-    cors.allowed-origins=http://192.168.0.48:30000,http://localhost:30000,http://127.0.0.1:30000,http://192.168.0.48:8082
+    cors.allowed-origins=http://{{ .Values.sdn.hostIp }}:30000,http://localhost:30000,http://127.0.0.1:30000,http://{{ .Values.sdn.hostIp }}:8082,http://{{ .Values.sdn.hostIp }}:30082
 
     # Mysql Configuration
     # Spring JPA
@@ -3258,11 +3258,11 @@ data:
     spring.datasource.initialization-mode=always
 
     # Wireshark Agent
-    WireShark.Agent.IP=192.168.0.48
+    WireShark.Agent.IP={{ .Values.sdn.hostIp }}
     WireShark.Agent.PORT=8056
 
     # Wireshark Controller
-    WireShark.Controller.IP=192.168.0.48
+    WireShark.Controller.IP={{ .Values.sdn.hostIp }}
     WireShark.Controller.Port=8082
 
     # File size configuration
@@ -3271,7 +3271,7 @@ data:
     spring.servlet.multipart.max-request-size=25GB
 
     # Docker engine API communication
-    docker.engine.ip=192.168.0.48
+    docker.engine.ip={{ .Values.sdn.hostIp }}
     docker.engine.port=2375
     docker.engine.api.version=v1.46
 
@@ -3285,8 +3285,8 @@ data:
     upf.port=9090
 
     # vonR IP and Port Configuration
-    fivegcore.vonr.ipconfiguration=192.168.0.48
-    fivegcore.vonr.portconfiguration=30084
+    fivegcore.vonr.ipconfiguration={{ .Values.sdn.vonrHost }}
+    fivegcore.vonr.portconfiguration={{ .Values.sdn.vonrPort }}
 
     # Spring Boot Thymeleaf
     spring.thymeleaf.prefix=classpath:/templates/
@@ -3314,19 +3314,19 @@ data:
     fivegcoreProtocol=http://
 
     # Keycloak URLs
-    spring.security.oauth2.resourceserver.jwt.issuer-uri=http://192.168.0.48:8085/realms/master
+    spring.security.oauth2.resourceserver.jwt.issuer-uri={{ .Values.sdn.keycloakIssuerUri }}
 
     # Keycloak realm and client
     keycloak.realm=master
     keycloak.resource=niralos-edge-client
 
     # Keycloak server
-    keycloak.server-url=http://192.168.0.48:8085
+    keycloak.server-url={{ .Values.sdn.keycloakServerUrl }}
     keycloak.admin-username={{ .Values.secrets.keycloak.bootstrapAdminUsername }}
     keycloak.admin-password={{ .Values.secrets.keycloak.bootstrapAdminPassword }}
 
     # Minio
-    minio.endpoint=http://192.168.0.48:9000
+    minio.endpoint={{ .Values.sdn.minioEndpoint }}
     minio.access-key={{ .Values.secrets.minio.rootUser }}
     minio.secret-key={{ .Values.secrets.minio.rootPassword }}
     minio.bucket-name=sdn-profile-images
@@ -3360,7 +3360,7 @@ metadata:
 data:
   env.js: |
     window.env = {
-      "REACT_APP_BACKEND_IP":"http://192.168.0.48:30082",
+      "REACT_APP_BACKEND_IP":"http://{{ .Values.sdn.hostIp }}:30082",
       "REACT_APP_CONTAINER_IP":"http://localhost:8080",
       "REACT_APP_EDGE_IP":"192.168.0.123",
       "REACT_APP_EXTERNAL_IP":"http://localhost",
@@ -3514,7 +3514,7 @@ spec:
               echo "MinIO is ready."
 
               echo "Waiting for Keycloak..."
-              until nc -z 192.168.2.1 8085; do
+              until nc -z keycloak 8080; do
                 echo "Keycloak is not ready..."
                 sleep 2
               done
